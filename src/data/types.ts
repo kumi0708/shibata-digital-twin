@@ -52,6 +52,8 @@ export interface SelectionDetail {
 }
 
 export type BuildingLod = "off" | "lod1" | "lod2";
+export type BuildingStyleMode = "original" | "height" | "usage";
+export type BasemapMode = "pale" | "photo";
 
 export interface MapLoadState {
   state: "idle" | "loading" | "ready" | "error";

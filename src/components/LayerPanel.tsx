@@ -1,9 +1,21 @@
 import { CATEGORY_META, FLOOD_LAYERS } from "../data/catalog";
-import type { BuildingLod, FacilityCategory, LayerVisibility, PopulationData } from "../data/types";
+import type {
+  BasemapMode,
+  BuildingLod,
+  BuildingStyleMode,
+  FacilityCategory,
+  LayerVisibility,
+  PopulationData,
+} from "../data/types";
+import { BUILDING_STYLE_LEGENDS } from "../map/buildingStyle";
 
 interface Props {
   buildingLod: BuildingLod;
   onBuildingLod: (lod: BuildingLod) => void;
+  buildingStyle: BuildingStyleMode;
+  onBuildingStyle: (style: BuildingStyleMode) => void;
+  basemap: BasemapMode;
+  onBasemap: (basemap: BasemapMode) => void;
   facilities: LayerVisibility;
   onFacility: (category: FacilityCategory, visible: boolean) => void;
   floods: Record<string, boolean>;
@@ -16,6 +28,10 @@ const categories = Object.keys(CATEGORY_META) as FacilityCategory[];
 export function LayerPanel({
   buildingLod,
   onBuildingLod,
+  buildingStyle,
+  onBuildingStyle,
+  basemap,
+  onBasemap,
   facilities,
   onFacility,
   floods,
@@ -39,7 +55,30 @@ export function LayerPanel({
             </button>
           ))}
         </div>
-        <p className="microcopy">2025年度 / 仕様5.0 / テクスチャあり</p>
+        <div className="control-caption"><span>色表現</span><small>PLATEAU実属性</small></div>
+        <div className="segmented style-segmented" role="group" aria-label="建築物の色表現">
+          {(["original", "height", "usage"] as BuildingStyleMode[]).map((style) => (
+            <button key={style} className={buildingStyle === style ? "active" : ""} onClick={() => onBuildingStyle(style)}>
+              {{ original: "原色", height: "高さ", usage: "用途" }[style]}
+            </button>
+          ))}
+        </div>
+        {buildingStyle !== "original" && (
+          <div className="building-legend" aria-label={`${buildingStyle === "height" ? "高さ" : "用途"}色分け凡例`}>
+            {BUILDING_STYLE_LEGENDS[buildingStyle].map((item) => (
+              <span key={item.label}><i style={{ background: item.color }} />{item.label}</span>
+            ))}
+          </div>
+        )}
+        <div className="control-caption"><span>背景地図</span></div>
+        <div className="segmented basemap-segmented" role="group" aria-label="背景地図">
+          {(["pale", "photo"] as BasemapMode[]).map((mode) => (
+            <button key={mode} className={basemap === mode ? "active" : ""} onClick={() => onBasemap(mode)}>
+              {mode === "pale" ? "淡色地図" : "航空写真"}
+            </button>
+          ))}
+        </div>
+        <p className="microcopy">2025年度 / 仕様5.0 / 原色は配信モデルの質感を使用</p>
       </section>
 
       <section className="panel-section">

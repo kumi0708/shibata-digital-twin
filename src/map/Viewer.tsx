@@ -9,6 +9,7 @@ import {
   Entity,
   ImageryLayer,
   JulianDate,
+  PostProcessStageLibrary,
   ScreenSpaceEventHandler,
   ScreenSpaceEventType,
   SceneMode,
@@ -19,7 +20,9 @@ import "cesium/Build/Cesium/Widgets/widgets.css";
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import { BUILDING_LAYERS, CATEGORY_META, FLOOD_LAYERS } from "../data/catalog";
 import type {
+  BasemapMode,
   BuildingLod,
+  BuildingStyleMode,
   Facility,
   LayerVisibility,
   MapLoadState,
@@ -27,6 +30,7 @@ import type {
 } from "../data/types";
 import { flyHome, flyToPoint, viewHome2D } from "./camera";
 import { addFacilityEntities, updateFacilityVisibility } from "./layers";
+import { applyBuildingStyle } from "./buildingStyle";
 
 export interface MapViewerHandle {
   home: () => void;
@@ -38,6 +42,8 @@ interface Props {
   facilities: Facility[];
   facilityVisibility: LayerVisibility;
   buildingLod: BuildingLod;
+  buildingStyle: BuildingStyleMode;
+  basemap: BasemapMode;
   floodVisibility: Record<string, boolean>;
   retryToken: number;
   onLoadState: (state: MapLoadState) => void;
@@ -51,11 +57,22 @@ function displayValue(value: unknown): unknown {
 }
 
 export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
-  { facilities, facilityVisibility, buildingLod, floodVisibility, retryToken, onLoadState, onSelect },
+  {
+    facilities,
+    facilityVisibility,
+    buildingLod,
+    buildingStyle,
+    basemap,
+    floodVisibility,
+    retryToken,
+    onLoadState,
+    onSelect,
+  },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
   const viewerRef = useRef<CesiumViewer | null>(null);
+  const basemapRef = useRef<{ pale: ImageryLayer; photo: ImageryLayer } | null>(null);
   const buildingRef = useRef(new Map<Exclude<BuildingLod, "off">, Cesium3DTileset>());
   const floodRef = useRef(new Map<string, Cesium3DTileset>());
   const entityRef = useRef(new Map<string, Entity>());
@@ -111,8 +128,17 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
         '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
       ),
     });
+    const photoProvider = new UrlTemplateImageryProvider({
+      url: "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+      minimumLevel: 2,
+      maximumLevel: 18,
+      credit: new Credit(
+        '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（全国最新写真）</a>',
+      ),
+    });
+    const paleLayer = new ImageryLayer(gsiProvider);
     const viewer = new CesiumViewer(containerRef.current, {
-      baseLayer: new ImageryLayer(gsiProvider),
+      baseLayer: paleLayer,
       terrainProvider: new EllipsoidTerrainProvider(),
       animation: false,
       baseLayerPicker: false,
@@ -129,11 +155,21 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
       useBrowserRecommendedResolution: true,
       msaaSamples: window.innerWidth < 768 ? 1 : 4,
     });
+    const photoLayer = new ImageryLayer(photoProvider);
+    viewer.imageryLayers.add(photoLayer);
+    photoLayer.show = false;
+    basemapRef.current = { pale: paleLayer, photo: photoLayer };
     viewerRef.current = viewer;
     viewer.scene.globe.depthTestAgainstTerrain = false;
     viewer.scene.globe.baseColor = Color.fromCssColorString("#071216");
     viewer.scene.screenSpaceCameraController.minimumZoomDistance = 20;
     viewer.scene.screenSpaceCameraController.maximumZoomDistance = 300000;
+    if (window.innerWidth >= 768 && PostProcessStageLibrary.isAmbientOcclusionSupported(viewer.scene)) {
+      viewer.scene.postProcessStages.ambientOcclusion.enabled = true;
+      viewer.scene.postProcessStages.ambientOcclusion.uniforms.intensity = 1.6;
+      viewer.scene.postProcessStages.ambientOcclusion.uniforms.bias = 0.1;
+      viewer.scene.postProcessStages.ambientOcclusion.uniforms.lengthCap = 0.12;
+    }
     flyHome(viewer.camera, 0);
 
     const handler = new ScreenSpaceEventHandler(viewer.scene.canvas);
@@ -200,8 +236,18 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
       floodRef.current.clear();
       if (!viewer.isDestroyed()) viewer.destroy();
       viewerRef.current = null;
+      basemapRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    const layers = basemapRef.current;
+    if (!viewer || viewer.isDestroyed() || !layers) return;
+    layers.pale.show = basemap === "pale";
+    layers.photo.show = basemap === "photo";
+    viewer.scene.requestRender();
+  }, [basemap]);
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -230,6 +276,7 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
     const cached = buildingRef.current.get(buildingLod);
     if (cached) {
       cached.show = true;
+      applyBuildingStyle(cached, buildingStyle);
       callbacksRef.current.onLoadState({ state: "ready", message: `${BUILDING_LAYERS[buildingLod].label} 表示中` });
       viewer.scene.requestRender();
       return;
@@ -245,6 +292,7 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
       .then((tileset) => {
         if (cancelled || viewer.isDestroyed()) return;
         buildingRef.current.set(buildingLod, tileset);
+        applyBuildingStyle(tileset, buildingStyle);
         viewer.scene.primitives.add(tileset);
         callbacksRef.current.onLoadState({ state: "ready", message: `${BUILDING_LAYERS[buildingLod].label} 表示中` });
         viewer.scene.requestRender();
@@ -259,7 +307,14 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
     return () => {
       cancelled = true;
     };
-  }, [buildingLod, retryToken]);
+  }, [buildingLod, buildingStyle, retryToken]);
+
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer || viewer.isDestroyed()) return;
+    for (const tileset of buildingRef.current.values()) applyBuildingStyle(tileset, buildingStyle);
+    viewer.scene.requestRender();
+  }, [buildingStyle]);
 
   useEffect(() => {
     const viewer = viewerRef.current;

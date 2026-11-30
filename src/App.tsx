@@ -6,7 +6,9 @@ import { SearchBar } from "./components/SearchBar";
 import { CITY_HALL, FLOOD_LAYERS, SOURCES } from "./data/catalog";
 import { loadFacilities, loadPopulation } from "./data/loaders";
 import type {
+  BasemapMode,
   BuildingLod,
+  BuildingStyleMode,
   Facility,
   FacilityCategory,
   LayerVisibility,
@@ -44,6 +46,8 @@ export default function App() {
   const [population, setPopulation] = useState<PopulationData | null>(null);
   const [dataError, setDataError] = useState("");
   const [buildingLod, setBuildingLod] = useState<BuildingLod>("lod1");
+  const [buildingStyle, setBuildingStyle] = useState<BuildingStyleMode>("height");
+  const [basemap, setBasemap] = useState<BasemapMode>("pale");
   const [facilityVisibility, setFacilityVisibility] = useState(initialFacilities);
   const [floodVisibility, setFloodVisibility] = useState<Record<string, boolean>>(
     Object.fromEntries(FLOOD_LAYERS.map((layer) => [layer.id, false])),
@@ -95,6 +99,8 @@ export default function App() {
         facilities={facilities}
         facilityVisibility={facilityVisibility}
         buildingLod={buildingLod}
+        buildingStyle={buildingStyle}
+        basemap={basemap}
         floodVisibility={floodVisibility}
         retryToken={retryToken}
         onLoadState={setLoadState}
@@ -122,6 +128,10 @@ export default function App() {
         <LayerPanel
           buildingLod={buildingLod}
           onBuildingLod={setBuildingLod}
+          buildingStyle={buildingStyle}
+          onBuildingStyle={setBuildingStyle}
+          basemap={basemap}
+          onBasemap={setBasemap}
           facilities={facilityVisibility}
           onFacility={updateFacility}
           floods={floodVisibility}

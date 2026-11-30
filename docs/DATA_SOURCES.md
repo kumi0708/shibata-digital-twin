@@ -81,10 +81,11 @@ G空間情報センターの3D都市モデルの著作権は各地方公共団�
 ## 地理院タイル
 
 - 淡色地図: `https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png`
+- 全国最新写真（シームレス）: `https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg`
 - タイル一覧・利用条件: `https://maps.gsi.go.jp/development/ichiran.html`
 - 国土地理院コンテンツ利用規約: `https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html`
 
-地理院サーバからリアルタイムで読み込むWebアプリは、出典を常時明示しタイル一覧へリンクすることで申請不要。CesiumのCreditと画面下部に「地理院タイル」を常時表示する。
+地理院サーバからリアルタイムで読み込むWebアプリは、出典を常時明示しタイル一覧へリンクすることで申請不要。CesiumのCreditと画面下部に「地理院タイル」を常時表示する。全国最新写真は撮影時期の異なる空中写真を接合した背景であり、アプリ内の3D都市モデルや統計の時点を示すものではない。
 
 ## 初期カメラ
 

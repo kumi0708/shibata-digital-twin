@@ -75,6 +75,14 @@ a { color: inherit; }
 .segmented { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; background: #071216; border: 1px solid var(--panel-line); border-radius: 4px; }
 .segmented button { height: 31px; border: 0; border-radius: 3px; background: transparent; color: #66817e; font: 600 10px "IBM Plex Mono", monospace; cursor: pointer; }
 .segmented button.active { background: var(--accent); color: #061310; box-shadow: 0 0 18px rgba(95, 224, 192, .19); }
+.control-caption { display: flex; align-items: baseline; justify-content: space-between; margin: 11px 1px 5px; color: #a9c0bd; font-size: 9px; }
+.control-caption small { color: #5f817d; font: 500 7px "IBM Plex Mono", monospace; letter-spacing: .05em; }
+.style-segmented button { font-family: "Noto Sans JP", sans-serif; }
+.basemap-segmented { grid-template-columns: repeat(2, 1fr); }
+.basemap-segmented button { font-family: "Noto Sans JP", sans-serif; }
+.building-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; padding: 8px 3px 1px; }
+.building-legend span { display: flex; align-items: center; gap: 5px; min-width: 0; color: #8da5a2; font-size: 8px; white-space: nowrap; }
+.building-legend i { width: 8px; height: 8px; flex: 0 0 auto; border: 1px solid rgba(255, 255, 255, .2); box-shadow: 0 0 5px rgba(255, 255, 255, .1); }
 
 .toggle-list { display: flex; flex-direction: column; gap: 2px; }
 .toggle-list label { position: relative; display: grid; grid-template-columns: 10px 1fr auto; gap: 9px; align-items: center; min-height: 34px; color: #b9ccca; font-size: 11px; cursor: pointer; }
@@ -146,7 +154,7 @@ a { color: inherit; }
   .cesium-map .cesium-viewer-bottom { right: 290px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .mobile-only { display: inline-grid !important; place-items: center; }
   .topbar { height: 112px; grid-template-columns: 1fr auto; grid-template-rows: 55px 48px; gap: 0 8px; padding: 0 10px; }
   .brand { grid-column: 1; grid-row: 1; }
