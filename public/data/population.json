@@ -1,0 +1,2045 @@
+{
+  "asOf": "2025/6/30",
+  "totalPopulation": 90965,
+  "male": 44385,
+  "female": 46580,
+  "households": 37773,
+  "ageGroups": [
+    {
+      "label": "0–4歳",
+      "count": 2569
+    },
+    {
+      "label": "5–9歳",
+      "count": 3411
+    },
+    {
+      "label": "10–14歳",
+      "count": 3987
+    },
+    {
+      "label": "15–19歳",
+      "count": 4002
+    },
+    {
+      "label": "20–24歳",
+      "count": 3716
+    },
+    {
+      "label": "25–29歳",
+      "count": 3562
+    },
+    {
+      "label": "30–34歳",
+      "count": 4232
+    },
+    {
+      "label": "35–39歳",
+      "count": 4862
+    },
+    {
+      "label": "40–44歳",
+      "count": 5477
+    },
+    {
+      "label": "45–49歳",
+      "count": 6084
+    },
+    {
+      "label": "50–54歳",
+      "count": 6349
+    },
+    {
+      "label": "55–59歳",
+      "count": 5848
+    },
+    {
+      "label": "60–64歳",
+      "count": 6079
+    },
+    {
+      "label": "65–69歳",
+      "count": 6532
+    },
+    {
+      "label": "70–74歳",
+      "count": 7255
+    },
+    {
+      "label": "75–79歳",
+      "count": 6762
+    },
+    {
+      "label": "80–84歳",
+      "count": 4325
+    },
+    {
+      "label": "85歳以上",
+      "count": 5913
+    }
+  ],
+  "areas": [
+    {
+      "code": "101",
+      "name": "本町１丁目",
+      "population": 412,
+      "households": 184,
+      "privacy": ""
+    },
+    {
+      "code": "102",
+      "name": "本町２丁目",
+      "population": 260,
+      "households": 134,
+      "privacy": ""
+    },
+    {
+      "code": "103",
+      "name": "本町３丁目",
+      "population": 543,
+      "households": 248,
+      "privacy": ""
+    },
+    {
+      "code": "104",
+      "name": "本町４丁目",
+      "population": 440,
+      "households": 194,
+      "privacy": ""
+    },
+    {
+      "code": "105",
+      "name": "諏訪町１丁目",
+      "population": 287,
+      "households": 156,
+      "privacy": ""
+    },
+    {
+      "code": "106",
+      "name": "諏訪町２丁目",
+      "population": 117,
+      "households": 54,
+      "privacy": ""
+    },
+    {
+      "code": "107",
+      "name": "諏訪町３丁目",
+      "population": 524,
+      "households": 240,
+      "privacy": ""
+    },
+    {
+      "code": "108",
+      "name": "中央町１丁目",
+      "population": 182,
+      "households": 93,
+      "privacy": ""
+    },
+    {
+      "code": "109",
+      "name": "中央町２丁目",
+      "population": 71,
+      "households": 31,
+      "privacy": ""
+    },
+    {
+      "code": "110",
+      "name": "中央町３丁目",
+      "population": 188,
+      "households": 90,
+      "privacy": ""
+    },
+    {
+      "code": "111",
+      "name": "中央町４丁目",
+      "population": 192,
+      "households": 105,
+      "privacy": ""
+    },
+    {
+      "code": "112",
+      "name": "中央町５丁目",
+      "population": 724,
+      "households": 322,
+      "privacy": ""
+    },
+    {
+      "code": "113",
+      "name": "大栄町１丁目",
+      "population": 308,
+      "households": 150,
+      "privacy": ""
+    },
+    {
+      "code": "114",
+      "name": "大栄町２丁目",
+      "population": 404,
+      "households": 187,
+      "privacy": ""
+    },
+    {
+      "code": "115",
+      "name": "大栄町３丁目",
+      "population": 498,
+      "households": 219,
+      "privacy": ""
+    },
+    {
+      "code": "116",
+      "name": "大栄町４丁目",
+      "population": 609,
+      "households": 272,
+      "privacy": ""
+    },
+    {
+      "code": "117",
+      "name": "大栄町５丁目",
+      "population": 1252,
+      "households": 538,
+      "privacy": ""
+    },
+    {
+      "code": "118",
+      "name": "大栄町６丁目",
+      "population": 262,
+      "households": 115,
+      "privacy": ""
+    },
+    {
+      "code": "119",
+      "name": "大栄町７丁目",
+      "population": 242,
+      "households": 118,
+      "privacy": ""
+    },
+    {
+      "code": "120",
+      "name": "大手町１丁目",
+      "population": 377,
+      "households": 193,
+      "privacy": ""
+    },
+    {
+      "code": "121",
+      "name": "大手町２丁目",
+      "population": 286,
+      "households": 133,
+      "privacy": ""
+    },
+    {
+      "code": "122",
+      "name": "大手町３丁目",
+      "population": 245,
+      "households": 113,
+      "privacy": ""
+    },
+    {
+      "code": "123",
+      "name": "大手町４丁目",
+      "population": 109,
+      "households": 55,
+      "privacy": ""
+    },
+    {
+      "code": "124",
+      "name": "大手町５丁目",
+      "population": 324,
+      "households": 153,
+      "privacy": ""
+    },
+    {
+      "code": "125",
+      "name": "大手町６丁目",
+      "population": 356,
+      "households": 293,
+      "privacy": ""
+    },
+    {
+      "code": "126",
+      "name": "緑町１丁目",
+      "population": 934,
+      "households": 385,
+      "privacy": ""
+    },
+    {
+      "code": "127",
+      "name": "緑町２丁目",
+      "population": 1330,
+      "households": 578,
+      "privacy": "@1"
+    },
+    {
+      "code": "128",
+      "name": "緑町３丁目",
+      "population": 1102,
+      "households": 461,
+      "privacy": ""
+    },
+    {
+      "code": "129",
+      "name": "城北町１丁目",
+      "population": 619,
+      "households": 305,
+      "privacy": ""
+    },
+    {
+      "code": "130",
+      "name": "城北町２丁目",
+      "population": 1151,
+      "households": 475,
+      "privacy": ""
+    },
+    {
+      "code": "131",
+      "name": "城北町３丁目",
+      "population": 561,
+      "households": 258,
+      "privacy": ""
+    },
+    {
+      "code": "132",
+      "name": "西園町１丁目",
+      "population": 548,
+      "households": 260,
+      "privacy": ""
+    },
+    {
+      "code": "133",
+      "name": "西園町２丁目",
+      "population": 872,
+      "households": 362,
+      "privacy": ""
+    },
+    {
+      "code": "134",
+      "name": "西園町３丁目",
+      "population": 1248,
+      "households": 597,
+      "privacy": ""
+    },
+    {
+      "code": "135",
+      "name": "御幸町１丁目",
+      "population": 358,
+      "households": 154,
+      "privacy": ""
+    },
+    {
+      "code": "136",
+      "name": "御幸町２丁目",
+      "population": 916,
+      "households": 438,
+      "privacy": ""
+    },
+    {
+      "code": "137",
+      "name": "御幸町３丁目",
+      "population": 751,
+      "households": 342,
+      "privacy": ""
+    },
+    {
+      "code": "138",
+      "name": "御幸町４丁目",
+      "population": 1024,
+      "households": 406,
+      "privacy": ""
+    },
+    {
+      "code": "139",
+      "name": "住吉町１丁目",
+      "population": 244,
+      "households": 107,
+      "privacy": ""
+    },
+    {
+      "code": "140",
+      "name": "住吉町２丁目",
+      "population": 622,
+      "households": 291,
+      "privacy": ""
+    },
+    {
+      "code": "141",
+      "name": "住吉町３丁目",
+      "population": 777,
+      "households": 356,
+      "privacy": ""
+    },
+    {
+      "code": "142",
+      "name": "住吉町４丁目",
+      "population": 1371,
+      "households": 560,
+      "privacy": ""
+    },
+    {
+      "code": "143",
+      "name": "住吉町５丁目",
+      "population": 716,
+      "households": 296,
+      "privacy": ""
+    },
+    {
+      "code": "144",
+      "name": "豊町１丁目",
+      "population": 580,
+      "households": 272,
+      "privacy": ""
+    },
+    {
+      "code": "145",
+      "name": "豊町２丁目",
+      "population": 1515,
+      "households": 758,
+      "privacy": ""
+    },
+    {
+      "code": "146",
+      "name": "豊町３丁目",
+      "population": 1318,
+      "households": 630,
+      "privacy": ""
+    },
+    {
+      "code": "147",
+      "name": "豊町４丁目",
+      "population": 1482,
+      "households": 650,
+      "privacy": ""
+    },
+    {
+      "code": "148",
+      "name": "東新町１丁目",
+      "population": 1663,
+      "households": 689,
+      "privacy": ""
+    },
+    {
+      "code": "149",
+      "name": "東新町２丁目",
+      "population": 690,
+      "households": 302,
+      "privacy": ""
+    },
+    {
+      "code": "150",
+      "name": "東新町３丁目",
+      "population": 921,
+      "households": 398,
+      "privacy": ""
+    },
+    {
+      "code": "151",
+      "name": "東新町４丁目",
+      "population": 1843,
+      "households": 674,
+      "privacy": ""
+    },
+    {
+      "code": "152",
+      "name": "新富町１丁目",
+      "population": 615,
+      "households": 266,
+      "privacy": ""
+    },
+    {
+      "code": "153",
+      "name": "新富町２丁目",
+      "population": 471,
+      "households": 198,
+      "privacy": ""
+    },
+    {
+      "code": "154",
+      "name": "新富町３丁目",
+      "population": 944,
+      "households": 418,
+      "privacy": ""
+    },
+    {
+      "code": "155",
+      "name": "中田町１丁目",
+      "population": 33,
+      "households": 10,
+      "privacy": ""
+    },
+    {
+      "code": "156",
+      "name": "中田町２丁目",
+      "population": 124,
+      "households": 45,
+      "privacy": ""
+    },
+    {
+      "code": "158",
+      "name": "小舟町１丁目",
+      "population": 230,
+      "households": 107,
+      "privacy": ""
+    },
+    {
+      "code": "159",
+      "name": "小舟町２丁目",
+      "population": 78,
+      "households": 62,
+      "privacy": ""
+    },
+    {
+      "code": "160",
+      "name": "小舟町３丁目",
+      "population": 320,
+      "households": 134,
+      "privacy": ""
+    },
+    {
+      "code": "161",
+      "name": "中曽根町１丁目",
+      "population": 1174,
+      "households": 486,
+      "privacy": ""
+    },
+    {
+      "code": "162",
+      "name": "中曽根町２丁目",
+      "population": 1457,
+      "households": 585,
+      "privacy": ""
+    },
+    {
+      "code": "163",
+      "name": "中曽根町３丁目",
+      "population": 1162,
+      "households": 466,
+      "privacy": ""
+    },
+    {
+      "code": "164",
+      "name": "舟入町１丁目",
+      "population": 1594,
+      "households": 775,
+      "privacy": ""
+    },
+    {
+      "code": "165",
+      "name": "舟入町２丁目",
+      "population": 1252,
+      "households": 565,
+      "privacy": ""
+    },
+    {
+      "code": "166",
+      "name": "舟入町３丁目",
+      "population": 634,
+      "households": 290,
+      "privacy": ""
+    },
+    {
+      "code": "167",
+      "name": "新栄町１丁目",
+      "population": 1099,
+      "households": 536,
+      "privacy": ""
+    },
+    {
+      "code": "168",
+      "name": "新栄町２丁目",
+      "population": 818,
+      "households": 473,
+      "privacy": "@2"
+    },
+    {
+      "code": "170",
+      "name": "富塚町１丁目",
+      "population": 1670,
+      "households": 679,
+      "privacy": ""
+    },
+    {
+      "code": "171",
+      "name": "富塚町２丁目",
+      "population": 1862,
+      "households": 659,
+      "privacy": ""
+    },
+    {
+      "code": "172",
+      "name": "富塚町３丁目",
+      "population": 194,
+      "households": 95,
+      "privacy": ""
+    },
+    {
+      "code": "173",
+      "name": "板敷",
+      "population": 52,
+      "households": 25,
+      "privacy": ""
+    },
+    {
+      "code": "174",
+      "name": "島潟",
+      "population": 365,
+      "households": 141,
+      "privacy": ""
+    },
+    {
+      "code": "175",
+      "name": "西名柄",
+      "population": 159,
+      "households": 52,
+      "privacy": ""
+    },
+    {
+      "code": "176",
+      "name": "長畑",
+      "population": 117,
+      "households": 33,
+      "privacy": ""
+    },
+    {
+      "code": "177",
+      "name": "中谷内",
+      "population": 113,
+      "households": 37,
+      "privacy": ""
+    },
+    {
+      "code": "178",
+      "name": "桑ノ口",
+      "population": 192,
+      "households": 59,
+      "privacy": ""
+    },
+    {
+      "code": "179",
+      "name": "道賀",
+      "population": 86,
+      "households": 28,
+      "privacy": ""
+    },
+    {
+      "code": "180",
+      "name": "弓越",
+      "population": 152,
+      "households": 64,
+      "privacy": ""
+    },
+    {
+      "code": "181",
+      "name": "舟入",
+      "population": 22,
+      "households": 9,
+      "privacy": ""
+    },
+    {
+      "code": "183",
+      "name": "東塚ノ目",
+      "population": 0,
+      "households": 0,
+      "privacy": ""
+    },
+    {
+      "code": "184",
+      "name": "中田",
+      "population": 0,
+      "households": 0,
+      "privacy": ""
+    },
+    {
+      "code": "185",
+      "name": "小舟渡",
+      "population": 0,
+      "households": 0,
+      "privacy": ""
+    },
+    {
+      "code": "186",
+      "name": "中曽根",
+      "population": 33,
+      "households": 24,
+      "privacy": ""
+    },
+    {
+      "code": "201",
+      "name": "五十公野",
+      "population": 3020,
+      "households": 1199,
+      "privacy": ""
+    },
+    {
+      "code": "202",
+      "name": "金谷",
+      "population": 69,
+      "households": 29,
+      "privacy": ""
+    },
+    {
+      "code": "203",
+      "name": "下新保",
+      "population": 128,
+      "households": 50,
+      "privacy": ""
+    },
+    {
+      "code": "204",
+      "name": "古寺",
+      "population": 198,
+      "households": 74,
+      "privacy": ""
+    },
+    {
+      "code": "205",
+      "name": "江口",
+      "population": 46,
+      "households": 17,
+      "privacy": ""
+    },
+    {
+      "code": "206",
+      "name": "上新保",
+      "population": 133,
+      "households": 43,
+      "privacy": ""
+    },
+    {
+      "code": "207",
+      "name": "丑首",
+      "population": 58,
+      "households": 17,
+      "privacy": ""
+    },
+    {
+      "code": "208",
+      "name": "山崎",
+      "population": 594,
+      "households": 268,
+      "privacy": ""
+    },
+    {
+      "code": "209",
+      "name": "下内竹",
+      "population": 434,
+      "households": 158,
+      "privacy": ""
+    },
+    {
+      "code": "210",
+      "name": "小見",
+      "population": 52,
+      "households": 21,
+      "privacy": ""
+    },
+    {
+      "code": "211",
+      "name": "上内竹",
+      "population": 184,
+      "households": 66,
+      "privacy": ""
+    },
+    {
+      "code": "301",
+      "name": "大崎",
+      "population": 32,
+      "households": 12,
+      "privacy": ""
+    },
+    {
+      "code": "302",
+      "name": "六日町",
+      "population": 24,
+      "households": 8,
+      "privacy": ""
+    },
+    {
+      "code": "303",
+      "name": "八幡新田",
+      "population": 64,
+      "households": 28,
+      "privacy": ""
+    },
+    {
+      "code": "304",
+      "name": "八幡",
+      "population": 162,
+      "households": 59,
+      "privacy": ""
+    },
+    {
+      "code": "305",
+      "name": "浦",
+      "population": 263,
+      "households": 88,
+      "privacy": ""
+    },
+    {
+      "code": "306",
+      "name": "浦新田",
+      "population": 41,
+      "households": 13,
+      "privacy": ""
+    },
+    {
+      "code": "307",
+      "name": "法正橋",
+      "population": 35,
+      "households": 10,
+      "privacy": ""
+    },
+    {
+      "code": "308",
+      "name": "小友",
+      "population": 54,
+      "households": 17,
+      "privacy": ""
+    },
+    {
+      "code": "309",
+      "name": "瑞波",
+      "population": 14,
+      "households": 7,
+      "privacy": ""
+    },
+    {
+      "code": "310",
+      "name": "松岡",
+      "population": 359,
+      "households": 138,
+      "privacy": ""
+    },
+    {
+      "code": "311",
+      "name": "荒川",
+      "population": 354,
+      "households": 149,
+      "privacy": ""
+    },
+    {
+      "code": "312",
+      "name": "上中山",
+      "population": 246,
+      "households": 116,
+      "privacy": ""
+    },
+    {
+      "code": "401",
+      "name": "米倉",
+      "population": 333,
+      "households": 131,
+      "privacy": ""
+    },
+    {
+      "code": "402",
+      "name": "山内",
+      "population": 163,
+      "households": 82,
+      "privacy": ""
+    },
+    {
+      "code": "403",
+      "name": "中々山",
+      "population": 64,
+      "households": 34,
+      "privacy": ""
+    },
+    {
+      "code": "404",
+      "name": "大槻",
+      "population": 302,
+      "households": 110,
+      "privacy": ""
+    },
+    {
+      "code": "501",
+      "name": "上赤谷",
+      "population": 157,
+      "households": 79,
+      "privacy": ""
+    },
+    {
+      "code": "502",
+      "name": "滝谷",
+      "population": 107,
+      "households": 58,
+      "privacy": ""
+    },
+    {
+      "code": "503",
+      "name": "東赤谷",
+      "population": 0,
+      "households": 0,
+      "privacy": ""
+    },
+    {
+      "code": "601",
+      "name": "小戸",
+      "population": 222,
+      "households": 89,
+      "privacy": ""
+    },
+    {
+      "code": "602",
+      "name": "宮古木",
+      "population": 306,
+      "households": 101,
+      "privacy": ""
+    },
+    {
+      "code": "603",
+      "name": "大友",
+      "population": 425,
+      "households": 154,
+      "privacy": ""
+    },
+    {
+      "code": "604",
+      "name": "本間新田",
+      "population": 78,
+      "households": 26,
+      "privacy": ""
+    },
+    {
+      "code": "605",
+      "name": "敦賀",
+      "population": 70,
+      "households": 22,
+      "privacy": ""
+    },
+    {
+      "code": "606",
+      "name": "板山",
+      "population": 327,
+      "households": 98,
+      "privacy": ""
+    },
+    {
+      "code": "607",
+      "name": "上羽津",
+      "population": 206,
+      "households": 60,
+      "privacy": ""
+    },
+    {
+      "code": "608",
+      "name": "下羽津",
+      "population": 367,
+      "households": 131,
+      "privacy": ""
+    },
+    {
+      "code": "609",
+      "name": "田貝",
+      "population": 140,
+      "households": 52,
+      "privacy": ""
+    },
+    {
+      "code": "610",
+      "name": "虎丸",
+      "population": 194,
+      "households": 81,
+      "privacy": ""
+    },
+    {
+      "code": "611",
+      "name": "南楯",
+      "population": 61,
+      "households": 24,
+      "privacy": ""
+    },
+    {
+      "code": "612",
+      "name": "上三光",
+      "population": 201,
+      "households": 64,
+      "privacy": ""
+    },
+    {
+      "code": "613",
+      "name": "下三光",
+      "population": 167,
+      "households": 54,
+      "privacy": ""
+    },
+    {
+      "code": "614",
+      "name": "上楠川",
+      "population": 90,
+      "households": 28,
+      "privacy": ""
+    },
+    {
+      "code": "615",
+      "name": "下楠川",
+      "population": 119,
+      "households": 44,
+      "privacy": ""
+    },
+    {
+      "code": "616",
+      "name": "東姫田",
+      "population": 71,
+      "households": 24,
+      "privacy": ""
+    },
+    {
+      "code": "617",
+      "name": "西姫田",
+      "population": 68,
+      "households": 28,
+      "privacy": ""
+    },
+    {
+      "code": "618",
+      "name": "下高関",
+      "population": 113,
+      "households": 42,
+      "privacy": ""
+    },
+    {
+      "code": "619",
+      "name": "石喜",
+      "population": 209,
+      "households": 77,
+      "privacy": ""
+    },
+    {
+      "code": "620",
+      "name": "岡田",
+      "population": 364,
+      "households": 153,
+      "privacy": ""
+    },
+    {
+      "code": "701",
+      "name": "上荒沢",
+      "population": 75,
+      "households": 30,
+      "privacy": ""
+    },
+    {
+      "code": "702",
+      "name": "溝足",
+      "population": 34,
+      "households": 14,
+      "privacy": ""
+    },
+    {
+      "code": "703",
+      "name": "熊出",
+      "population": 23,
+      "households": 11,
+      "privacy": ""
+    },
+    {
+      "code": "704",
+      "name": "下中山",
+      "population": 176,
+      "households": 100,
+      "privacy": ""
+    },
+    {
+      "code": "705",
+      "name": "横山",
+      "population": 57,
+      "households": 21,
+      "privacy": ""
+    },
+    {
+      "code": "706",
+      "name": "黒岩",
+      "population": 68,
+      "households": 26,
+      "privacy": ""
+    },
+    {
+      "code": "707",
+      "name": "小出",
+      "population": 124,
+      "households": 43,
+      "privacy": ""
+    },
+    {
+      "code": "708",
+      "name": "繁山",
+      "population": 20,
+      "households": 9,
+      "privacy": ""
+    },
+    {
+      "code": "709",
+      "name": "下寺内",
+      "population": 91,
+      "households": 29,
+      "privacy": ""
+    },
+    {
+      "code": "710",
+      "name": "上寺内",
+      "population": 161,
+      "households": 59,
+      "privacy": ""
+    },
+    {
+      "code": "711",
+      "name": "北中江",
+      "population": 47,
+      "households": 16,
+      "privacy": ""
+    },
+    {
+      "code": "712",
+      "name": "菅谷",
+      "population": 325,
+      "households": 153,
+      "privacy": ""
+    },
+    {
+      "code": "713",
+      "name": "上石川",
+      "population": 160,
+      "households": 59,
+      "privacy": ""
+    },
+    {
+      "code": "714",
+      "name": "下石川",
+      "population": 221,
+      "households": 102,
+      "privacy": ""
+    },
+    {
+      "code": "715",
+      "name": "滝",
+      "population": 105,
+      "households": 31,
+      "privacy": ""
+    },
+    {
+      "code": "716",
+      "name": "麓",
+      "population": 121,
+      "households": 41,
+      "privacy": ""
+    },
+    {
+      "code": "717",
+      "name": "中妻",
+      "population": 50,
+      "households": 15,
+      "privacy": ""
+    },
+    {
+      "code": "718",
+      "name": "東宮内",
+      "population": 69,
+      "households": 25,
+      "privacy": ""
+    },
+    {
+      "code": "719",
+      "name": "上中江",
+      "population": 61,
+      "households": 25,
+      "privacy": ""
+    },
+    {
+      "code": "720",
+      "name": "中川",
+      "population": 91,
+      "households": 39,
+      "privacy": ""
+    },
+    {
+      "code": "721",
+      "name": "蔵光",
+      "population": 301,
+      "households": 107,
+      "privacy": ""
+    },
+    {
+      "code": "722",
+      "name": "中倉",
+      "population": 14,
+      "households": 5,
+      "privacy": ""
+    },
+    {
+      "code": "723",
+      "name": "下中江",
+      "population": 24,
+      "households": 9,
+      "privacy": ""
+    },
+    {
+      "code": "801",
+      "name": "早道場",
+      "population": 351,
+      "households": 144,
+      "privacy": ""
+    },
+    {
+      "code": "802",
+      "name": "三日市",
+      "population": 972,
+      "households": 385,
+      "privacy": ""
+    },
+    {
+      "code": "803",
+      "name": "上小松",
+      "population": 56,
+      "households": 22,
+      "privacy": ""
+    },
+    {
+      "code": "804",
+      "name": "下小松",
+      "population": 33,
+      "households": 9,
+      "privacy": ""
+    },
+    {
+      "code": "805",
+      "name": "上館",
+      "population": 604,
+      "households": 264,
+      "privacy": ""
+    },
+    {
+      "code": "806",
+      "name": "新屋敷",
+      "population": 84,
+      "households": 27,
+      "privacy": ""
+    },
+    {
+      "code": "807",
+      "name": "新保小路",
+      "population": 219,
+      "households": 64,
+      "privacy": ""
+    },
+    {
+      "code": "808",
+      "name": "下中",
+      "population": 572,
+      "households": 233,
+      "privacy": ""
+    },
+    {
+      "code": "809",
+      "name": "館野小路",
+      "population": 50,
+      "households": 18,
+      "privacy": ""
+    },
+    {
+      "code": "810",
+      "name": "下今泉",
+      "population": 20,
+      "households": 10,
+      "privacy": ""
+    },
+    {
+      "code": "811",
+      "name": "金津",
+      "population": 15,
+      "households": 7,
+      "privacy": ""
+    },
+    {
+      "code": "812",
+      "name": "茗荷谷",
+      "population": 89,
+      "households": 29,
+      "privacy": ""
+    },
+    {
+      "code": "901",
+      "name": "佐々木",
+      "population": 884,
+      "households": 375,
+      "privacy": ""
+    },
+    {
+      "code": "902",
+      "name": "曽根",
+      "population": 188,
+      "households": 75,
+      "privacy": ""
+    },
+    {
+      "code": "903",
+      "name": "上中沢",
+      "population": 335,
+      "households": 132,
+      "privacy": ""
+    },
+    {
+      "code": "904",
+      "name": "日渡",
+      "population": 162,
+      "households": 63,
+      "privacy": ""
+    },
+    {
+      "code": "905",
+      "name": "則清",
+      "population": 173,
+      "households": 62,
+      "privacy": ""
+    },
+    {
+      "code": "906",
+      "name": "則清新田",
+      "population": 26,
+      "households": 9,
+      "privacy": ""
+    },
+    {
+      "code": "907",
+      "name": "西宮内",
+      "population": 325,
+      "households": 119,
+      "privacy": ""
+    },
+    {
+      "code": "908",
+      "name": "北蓑口",
+      "population": 71,
+      "households": 25,
+      "privacy": ""
+    },
+    {
+      "code": "909",
+      "name": "西蓑口",
+      "population": 184,
+      "households": 50,
+      "privacy": ""
+    },
+    {
+      "code": "910",
+      "name": "飯島甲",
+      "population": 175,
+      "households": 57,
+      "privacy": ""
+    },
+    {
+      "code": "911",
+      "name": "飯島乙",
+      "population": 55,
+      "households": 22,
+      "privacy": ""
+    },
+    {
+      "code": "912",
+      "name": "下興野",
+      "population": 173,
+      "households": 56,
+      "privacy": ""
+    },
+    {
+      "code": "913",
+      "name": "太田新田",
+      "population": 85,
+      "households": 27,
+      "privacy": ""
+    },
+    {
+      "code": "914",
+      "name": "飯島新田",
+      "population": 50,
+      "households": 22,
+      "privacy": ""
+    },
+    {
+      "code": "915",
+      "name": "鳥穴",
+      "population": 146,
+      "households": 62,
+      "privacy": ""
+    },
+    {
+      "code": "916",
+      "name": "砂山",
+      "population": 86,
+      "households": 26,
+      "privacy": ""
+    },
+    {
+      "code": "1001",
+      "name": "荒町",
+      "population": 1812,
+      "households": 720,
+      "privacy": ""
+    },
+    {
+      "code": "1002",
+      "name": "太斎",
+      "population": 73,
+      "households": 32,
+      "privacy": ""
+    },
+    {
+      "code": "1003",
+      "name": "藤掛",
+      "population": 8,
+      "households": 3,
+      "privacy": ""
+    },
+    {
+      "code": "1004",
+      "name": "小坂",
+      "population": 172,
+      "households": 59,
+      "privacy": ""
+    },
+    {
+      "code": "1005",
+      "name": "赤橋",
+      "population": 72,
+      "households": 26,
+      "privacy": ""
+    },
+    {
+      "code": "1006",
+      "name": "切梅",
+      "population": 196,
+      "households": 70,
+      "privacy": ""
+    },
+    {
+      "code": "1007",
+      "name": "二ツ堂",
+      "population": 46,
+      "households": 19,
+      "privacy": ""
+    },
+    {
+      "code": "1008",
+      "name": "竹ケ花",
+      "population": 59,
+      "households": 19,
+      "privacy": ""
+    },
+    {
+      "code": "1009",
+      "name": "池ノ端",
+      "population": 223,
+      "households": 74,
+      "privacy": ""
+    },
+    {
+      "code": "1010",
+      "name": "戸板沢",
+      "population": 43,
+      "households": 17,
+      "privacy": ""
+    },
+    {
+      "code": "1011",
+      "name": "大伝",
+      "population": 283,
+      "households": 117,
+      "privacy": ""
+    },
+    {
+      "code": "1012",
+      "name": "下中ノ目",
+      "population": 387,
+      "households": 125,
+      "privacy": ""
+    },
+    {
+      "code": "1013",
+      "name": "中ノ目新田",
+      "population": 181,
+      "households": 62,
+      "privacy": ""
+    },
+    {
+      "code": "1014",
+      "name": "乙次",
+      "population": 388,
+      "households": 143,
+      "privacy": ""
+    },
+    {
+      "code": "1015",
+      "name": "下飯塚",
+      "population": 193,
+      "households": 70,
+      "privacy": ""
+    },
+    {
+      "code": "1016",
+      "name": "吉浦",
+      "population": 131,
+      "households": 41,
+      "privacy": ""
+    },
+    {
+      "code": "1017",
+      "name": "大沢",
+      "population": 0,
+      "households": 0,
+      "privacy": ""
+    },
+    {
+      "code": "1018",
+      "name": "竹俣万代",
+      "population": 79,
+      "households": 29,
+      "privacy": ""
+    },
+    {
+      "code": "1019",
+      "name": "加治万代",
+      "population": 105,
+      "households": 42,
+      "privacy": ""
+    },
+    {
+      "code": "1020",
+      "name": "万代",
+      "population": 39,
+      "households": 17,
+      "privacy": ""
+    },
+    {
+      "code": "1021",
+      "name": "天王",
+      "population": 449,
+      "households": 163,
+      "privacy": ""
+    },
+    {
+      "code": "1022",
+      "name": "三ツ椡",
+      "population": 209,
+      "households": 68,
+      "privacy": ""
+    },
+    {
+      "code": "1023",
+      "name": "福島",
+      "population": 126,
+      "households": 40,
+      "privacy": ""
+    },
+    {
+      "code": "1024",
+      "name": "乗廻",
+      "population": 227,
+      "households": 75,
+      "privacy": ""
+    },
+    {
+      "code": "1026",
+      "name": "岡屋敷",
+      "population": 142,
+      "households": 47,
+      "privacy": ""
+    },
+    {
+      "code": "1027",
+      "name": "月岡",
+      "population": 89,
+      "households": 36,
+      "privacy": ""
+    },
+    {
+      "code": "1028",
+      "name": "滝沢",
+      "population": 127,
+      "households": 44,
+      "privacy": ""
+    },
+    {
+      "code": "1030",
+      "name": "本田",
+      "population": 1346,
+      "households": 539,
+      "privacy": ""
+    },
+    {
+      "code": "1031",
+      "name": "月岡温泉",
+      "population": 690,
+      "households": 336,
+      "privacy": ""
+    },
+    {
+      "code": "2001",
+      "name": "人橋",
+      "population": 75,
+      "households": 28,
+      "privacy": ""
+    },
+    {
+      "code": "2002",
+      "name": "二ツ山",
+      "population": 76,
+      "households": 22,
+      "privacy": ""
+    },
+    {
+      "code": "2003",
+      "name": "真野原外",
+      "population": 884,
+      "households": 370,
+      "privacy": ""
+    },
+    {
+      "code": "2004",
+      "name": "真野原",
+      "population": 478,
+      "households": 154,
+      "privacy": ""
+    },
+    {
+      "code": "2005",
+      "name": "米子",
+      "population": 249,
+      "households": 95,
+      "privacy": ""
+    },
+    {
+      "code": "2006",
+      "name": "宮吉",
+      "population": 51,
+      "households": 15,
+      "privacy": ""
+    },
+    {
+      "code": "2007",
+      "name": "小川",
+      "population": 137,
+      "households": 49,
+      "privacy": ""
+    },
+    {
+      "code": "2008",
+      "name": "長島",
+      "population": 202,
+      "households": 65,
+      "privacy": ""
+    },
+    {
+      "code": "2009",
+      "name": "中野",
+      "population": 48,
+      "households": 15,
+      "privacy": ""
+    },
+    {
+      "code": "2010",
+      "name": "長者館",
+      "population": 179,
+      "households": 64,
+      "privacy": ""
+    },
+    {
+      "code": "2011",
+      "name": "関井",
+      "population": 98,
+      "households": 37,
+      "privacy": ""
+    },
+    {
+      "code": "2012",
+      "name": "稲荷岡",
+      "population": 718,
+      "households": 238,
+      "privacy": ""
+    },
+    {
+      "code": "2013",
+      "name": "下中沢",
+      "population": 190,
+      "households": 64,
+      "privacy": ""
+    },
+    {
+      "code": "2014",
+      "name": "福岡",
+      "population": 75,
+      "households": 26,
+      "privacy": ""
+    },
+    {
+      "code": "2015",
+      "name": "富島",
+      "population": 123,
+      "households": 43,
+      "privacy": ""
+    },
+    {
+      "code": "2016",
+      "name": "真中",
+      "population": 376,
+      "households": 134,
+      "privacy": ""
+    },
+    {
+      "code": "2017",
+      "name": "古田",
+      "population": 77,
+      "households": 29,
+      "privacy": ""
+    },
+    {
+      "code": "2018",
+      "name": "住吉",
+      "population": 63,
+      "households": 19,
+      "privacy": ""
+    },
+    {
+      "code": "2019",
+      "name": "南成田",
+      "population": 51,
+      "households": 12,
+      "privacy": ""
+    },
+    {
+      "code": "2020",
+      "name": "中島",
+      "population": 77,
+      "households": 23,
+      "privacy": ""
+    },
+    {
+      "code": "2021",
+      "name": "大中島",
+      "population": 61,
+      "households": 16,
+      "privacy": ""
+    },
+    {
+      "code": "2022",
+      "name": "高島",
+      "population": 57,
+      "households": 20,
+      "privacy": ""
+    },
+    {
+      "code": "2023",
+      "name": "片桐",
+      "population": 54,
+      "households": 16,
+      "privacy": ""
+    },
+    {
+      "code": "2024",
+      "name": "藤塚浜",
+      "population": 1852,
+      "households": 670,
+      "privacy": ""
+    },
+    {
+      "code": "2025",
+      "name": "元郷",
+      "population": 0,
+      "households": 0,
+      "privacy": ""
+    },
+    {
+      "code": "2026",
+      "name": "真野代",
+      "population": 0,
+      "households": 0,
+      "privacy": ""
+    },
+    {
+      "code": "2027",
+      "name": "湖南",
+      "population": 14,
+      "households": 6,
+      "privacy": ""
+    },
+    {
+      "code": "3001",
+      "name": "下山田",
+      "population": 83,
+      "households": 27,
+      "privacy": ""
+    },
+    {
+      "code": "3002",
+      "name": "住田",
+      "population": 123,
+      "households": 52,
+      "privacy": "@3"
+    },
+    {
+      "code": "3003",
+      "name": "箱岩",
+      "population": 85,
+      "households": 35,
+      "privacy": ""
+    },
+    {
+      "code": "3005",
+      "name": "横岡",
+      "population": 113,
+      "households": 39,
+      "privacy": ""
+    },
+    {
+      "code": "3006",
+      "name": "西浦",
+      "population": 17,
+      "households": 5,
+      "privacy": ""
+    },
+    {
+      "code": "3007",
+      "name": "下西山",
+      "population": 22,
+      "households": 8,
+      "privacy": ""
+    },
+    {
+      "code": "3008",
+      "name": "館野小路",
+      "population": 41,
+      "households": 13,
+      "privacy": ""
+    },
+    {
+      "code": "3009",
+      "name": "下中",
+      "population": 210,
+      "households": 81,
+      "privacy": ""
+    },
+    {
+      "code": "3010",
+      "name": "上今泉",
+      "population": 223,
+      "households": 92,
+      "privacy": ""
+    },
+    {
+      "code": "3011",
+      "name": "関妻",
+      "population": 85,
+      "households": 38,
+      "privacy": ""
+    },
+    {
+      "code": "3012",
+      "name": "川口",
+      "population": 72,
+      "households": 23,
+      "privacy": ""
+    },
+    {
+      "code": "3013",
+      "name": "稲荷",
+      "population": 98,
+      "households": 31,
+      "privacy": ""
+    },
+    {
+      "code": "3014",
+      "name": "野中",
+      "population": 19,
+      "households": 5,
+      "privacy": ""
+    },
+    {
+      "code": "3015",
+      "name": "吉田",
+      "population": 72,
+      "households": 23,
+      "privacy": ""
+    },
+    {
+      "code": "3016",
+      "name": "塚田",
+      "population": 33,
+      "households": 11,
+      "privacy": ""
+    },
+    {
+      "code": "3018",
+      "name": "古楯",
+      "population": 65,
+      "households": 21,
+      "privacy": ""
+    },
+    {
+      "code": "3019",
+      "name": "小島",
+      "population": 57,
+      "households": 21,
+      "privacy": ""
+    },
+    {
+      "code": "3020",
+      "name": "湖南",
+      "population": 222,
+      "households": 71,
+      "privacy": ""
+    },
+    {
+      "code": "3021",
+      "name": "向中条",
+      "population": 335,
+      "households": 122,
+      "privacy": "@5"
+    },
+    {
+      "code": "3023",
+      "name": "押廻",
+      "population": 207,
+      "households": 74,
+      "privacy": ""
+    },
+    {
+      "code": "3024",
+      "name": "川尻",
+      "population": 141,
+      "households": 45,
+      "privacy": ""
+    },
+    {
+      "code": "3025",
+      "name": "古川",
+      "population": 117,
+      "households": 34,
+      "privacy": ""
+    },
+    {
+      "code": "3026",
+      "name": "二本木",
+      "population": 63,
+      "households": 20,
+      "privacy": ""
+    },
+    {
+      "code": "3027",
+      "name": "釜杭",
+      "population": 21,
+      "households": 5,
+      "privacy": ""
+    },
+    {
+      "code": "3028",
+      "name": "高山寺",
+      "population": 93,
+      "households": 24,
+      "privacy": ""
+    },
+    {
+      "code": "3029",
+      "name": "草荷",
+      "population": 180,
+      "households": 62,
+      "privacy": ""
+    },
+    {
+      "code": "3030",
+      "name": "境",
+      "population": 7,
+      "households": 5,
+      "privacy": ""
+    },
+    {
+      "code": "3031",
+      "name": "寺尾",
+      "population": 24,
+      "households": 8,
+      "privacy": ""
+    },
+    {
+      "code": "3032",
+      "name": "金山",
+      "population": 181,
+      "households": 60,
+      "privacy": ""
+    },
+    {
+      "code": "3033",
+      "name": "貝塚",
+      "population": 210,
+      "households": 74,
+      "privacy": ""
+    },
+    {
+      "code": "3034",
+      "name": "下小中山",
+      "population": 1182,
+      "households": 493,
+      "privacy": ""
+    },
+    {
+      "code": "3035",
+      "name": "下坂町",
+      "population": 143,
+      "households": 94,
+      "privacy": ""
+    },
+    {
+      "code": "3036",
+      "name": "貝屋",
+      "population": 89,
+      "households": 30,
+      "privacy": "@6"
+    },
+    {
+      "code": "3038",
+      "name": "相馬",
+      "population": 114,
+      "households": 50,
+      "privacy": "@4"
+    },
+    {
+      "code": "3039",
+      "name": "中俵",
+      "population": 74,
+      "households": 24,
+      "privacy": ""
+    },
+    {
+      "code": "3041",
+      "name": "金塚",
+      "population": 271,
+      "households": 95,
+      "privacy": ""
+    },
+    {
+      "code": "3042",
+      "name": "岡島",
+      "population": 84,
+      "households": 35,
+      "privacy": ""
+    },
+    {
+      "code": "3043",
+      "name": "戸野港",
+      "population": 52,
+      "households": 18,
+      "privacy": ""
+    },
+    {
+      "code": "3044",
+      "name": "大野",
+      "population": 98,
+      "households": 31,
+      "privacy": ""
+    },
+    {
+      "code": "3045",
+      "name": "金沢",
+      "population": 0,
+      "households": 0,
+      "privacy": ""
+    }
+  ],
+  "suppressedAreaCount": 8,
+  "source": "https://www.city.shibata.lg.jp/_res/projects/default_project/_page_/001/024/525/r7.6.30__tyoutyoumoku5saikaikyuu.csv"
+}

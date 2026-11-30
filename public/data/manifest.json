@@ -1,0 +1,58 @@
+{
+  "generated": "2026-11-30",
+  "coordinateReferenceSystem": "WGS84 (EPSG:4326)",
+  "facilityCount": 298,
+  "facilityCounts": {
+    "shelter": 51,
+    "evacuation": 59,
+    "park": 59,
+    "landmark": 122,
+    "station": 7
+  },
+  "populationAreaCount": 280,
+  "suppressedAreaCount": 8,
+  "sourceDuplicateIds": {
+    "shelter": [
+      {
+        "value": "2015001500",
+        "count": 2
+      },
+      {
+        "value": "2015003300",
+        "count": 2
+      },
+      {
+        "value": "2015001700",
+        "count": 2
+      }
+    ],
+    "evacuation": [
+      {
+        "value": "2015001500",
+        "count": 2
+      },
+      {
+        "value": "2015003300",
+        "count": 2
+      },
+      {
+        "value": "2015001700",
+        "count": 2
+      }
+    ]
+  },
+  "facilityDuplicatePositions": [
+    {
+      "value": "station:新発田:139.3351241:37.9440108",
+      "count": 4
+    }
+  ],
+  "validation": [
+    "必須列",
+    "緯度経度",
+    "WGS84範囲",
+    "欠損名称",
+    "ID重複",
+    "座標重複"
+  ]
+}

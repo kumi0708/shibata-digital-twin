@@ -1,0 +1,34 @@
+{
+  "name": "shibata-digital-twin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --pretty false",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "data:fetch": "node scripts/fetch-data.mjs",
+    "data:validate": "node scripts/validate-data.mjs"
+  },
+  "dependencies": {
+    "cesium": "^1.136.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "adm-zip": "^0.6.1",
+    "csv-parse": "^7.0.3",
+    "iconv-lite": "^0.7.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0",
+    "vite-plugin-static-copy": "^3.2.0",
+    "vitest": "^4.0.0"
+  }
+}
