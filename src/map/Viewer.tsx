@@ -76,6 +76,8 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
   const buildingRef = useRef(new Map<Exclude<BuildingLod, "off">, Cesium3DTileset>());
   const floodRef = useRef(new Map<string, Cesium3DTileset>());
   const entityRef = useRef(new Map<string, Entity>());
+  const selectedFeatureRef = useRef<Cesium3DTileFeature | null>(null);
+  const selectedColorRef = useRef<Color | null>(null);
   const facilityByIdRef = useRef(new Map<string, Facility>());
   const callbacksRef = useRef({ onLoadState, onSelect });
   const buildingLodRef = useRef(buildingLod);
@@ -174,8 +176,16 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
 
     const handler = new ScreenSpaceEventHandler(viewer.scene.canvas);
     handler.setInputAction((movement: ScreenSpaceEventHandler.PositionedEvent) => {
+      if (selectedFeatureRef.current && selectedColorRef.current) {
+        selectedFeatureRef.current.color = Color.clone(selectedColorRef.current);
+        selectedFeatureRef.current = null;
+        selectedColorRef.current = null;
+      }
       const picked = viewer.scene.pick(movement.position);
-      if (!picked) return;
+      if (!picked) {
+        viewer.scene.requestRender();
+        return;
+      }
       const entity = picked.id instanceof Entity ? picked.id : undefined;
       if (entity) {
         const values = entity.properties?.getValue(JulianDate.now()) as { facilityId?: string } | undefined;
@@ -192,6 +202,9 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
         }
       }
       if (picked instanceof Cesium3DTileFeature) {
+        selectedFeatureRef.current = picked;
+        selectedColorRef.current = Color.clone(picked.color);
+        picked.color = Color.fromCssColorString("#ffe072");
         const properties = Object.fromEntries(
           picked
             .getPropertyIds()
@@ -223,6 +236,7 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
                 source: "国土交通省 Project PLATEAU 2025年度 新発田市3D都市モデル",
               },
         );
+        viewer.scene.requestRender();
       }
     }, ScreenSpaceEventType.LEFT_CLICK);
 
@@ -234,6 +248,8 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
       entityRef.current.clear();
       buildingRef.current.clear();
       floodRef.current.clear();
+      selectedFeatureRef.current = null;
+      selectedColorRef.current = null;
       if (!viewer.isDestroyed()) viewer.destroy();
       viewerRef.current = null;
       basemapRef.current = null;
@@ -267,6 +283,8 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
   useEffect(() => {
     const viewer = viewerRef.current;
     if (!viewer || viewer.isDestroyed()) return;
+    selectedFeatureRef.current = null;
+    selectedColorRef.current = null;
     for (const tileset of buildingRef.current.values()) tileset.show = false;
     if (buildingLod === "off") {
       callbacksRef.current.onLoadState({ state: "ready", message: "建築物レイヤーは非表示です" });
@@ -312,6 +330,8 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
   useEffect(() => {
     const viewer = viewerRef.current;
     if (!viewer || viewer.isDestroyed()) return;
+    selectedFeatureRef.current = null;
+    selectedColorRef.current = null;
     for (const tileset of buildingRef.current.values()) applyBuildingStyle(tileset, buildingStyle);
     viewer.scene.requestRender();
   }, [buildingStyle]);
