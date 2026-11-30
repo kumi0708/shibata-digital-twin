@@ -1,6 +1,6 @@
 # データソース記録
 
-調査・HTTP検証日: **2026-11-30（Asia/Tokyo）**
+調査・HTTP検証日: **2026-11-30〜2026-12-01（Asia/Tokyo）**
 
 架空データを実データとして表示しない。ここに記載した公式カタログまたは自治体公開データだけをアプリに使用する。
 
@@ -46,6 +46,8 @@
 - アプリ使用: 公園59件、ランドマーク122件、駅（同一位置統合後）7件
 - 座標: GeoJSONのWGS84経度緯度として検証
 
+行政界GeoJSONは `MultiLineString` 1フィーチャの新発田市全体境界で、町丁・字等の面境界ではない。そのため、人口分布には以下のe-Stat境界を使用する。
+
 建物3D Tiles/MVT一括版は193,226,050 bytes、CityGMLは345,302,720 bytes。巨大データのためGitにコミットせず、必要時のみダウンロードする。
 
 ### ライセンス
@@ -77,6 +79,28 @@ G空間情報センターの3D都市モデルの著作権は各地方公共団�
 - URL: `https://www.city.shibata.lg.jp/_res/projects/default_project/_page_/001/024/525/r7.6.30__tyoutyoumoku5saikaikyuu.csv`
 - 集計: 人口90,965人、37,773世帯、数値を公開する町丁目280行、秘匿元8行
 - 秘匿処理: `X`/`*` の秘匿元は集計せず、合算値を持つ `@` 行だけを加算。男女計および年齢階級計が総人口と一致することをテストで検証。
+
+## e-Stat 令和2年国勢調査 町丁・字等境界
+
+- 公開元: 政府統計の総合窓口 e-Stat
+- 調査: 令和2年（2020年）国勢調査、小地域（町丁・字等）境界
+- 新発田市自治体コード: `15206`
+- 検索画面: `https://www.e-stat.go.jp/gis/statmap-search?page=1&type=2&aggregateUnitForBoundary=A&toukeiCode=00200521&toukeiYear=2020&serveyId=A002005212020&prefCode=15&coordsys=1&format=shape&datum=2011`
+- 再現可能な取得URL: `https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=15206&coordSys=1&format=shape&downloadType=5&datum=2011`
+- 取得検証: 2026-12-01にGET 200、ZIP内にShapefile/DBF/SHX/PRJを確認、288ポリゴン
+- 元座標系: JGD2011緯度経度（EPSG:6668）。変換スクリプトでWGS84（EPSG:4326）へ統一
+- 利用案内・注意事項: `https://www.e-stat.go.jp/help/data-definition-information/download`
+
+新発田市人口CSVとは、NFKC、全角数字/漢数字の丁目表記、明確な新旧字体を揃えた正規化地域名で結合する。前方一致や推測による結合は行わない。
+
+| 指標 | 結果 |
+|---|---:|
+| 人口CSVの地域数 | 280 |
+| 結合済み地域 | 270（96.4%） |
+| 結合済み人口 | 90,547人（99.5%） |
+| 未結合地域 | 10 |
+
+塗り分け値は「2025年地域人口 ÷ 2020年境界面積」の人口密度。e-Statの境界は国勢調査の調査区を基に作成され、一般の住居表示の境界と一致しない場合がある。境界年と人口時点の差、結合率、未結合数を画面とmanifestに明記する。
 
 ## 地理院タイル
 

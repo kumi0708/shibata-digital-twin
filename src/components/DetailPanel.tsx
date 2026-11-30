@@ -32,14 +32,14 @@ export function DetailPanel({ detail }: Props) {
       <div className="panel-heading">
         <span className="eyebrow">INSPECTOR</span>
         <span className={`kind-badge ${detail.kind}`}>
-          {detail.kind === "building" ? "BUILDING" : detail.kind === "flood" ? "FLOOD" : "FACILITY"}
+          {detail.kind === "building" ? "BUILDING" : detail.kind === "flood" ? "FLOOD" : detail.kind === "population" ? "POPULATION" : "FACILITY"}
         </span>
       </div>
       <div className="detail-title">
         <h2>{detail.title}</h2>
         <p>{detail.subtitle}</p>
       </div>
-      <div className="detail-coordinates-hint">地図上の建物・施設をクリックすると属性を確認できます</div>
+      <div className="detail-coordinates-hint">地図上の建物・施設・人口区域をクリックすると属性を確認できます</div>
       <dl className="property-list">
         {properties.length ? properties.map(([key, value]) => (
           <div key={key}>

@@ -4,12 +4,14 @@ import { fileURLToPath } from "node:url";
 import AdmZip from "adm-zip";
 import iconv from "iconv-lite";
 import { parse } from "csv-parse/sync";
+import * as shapefile from "shapefile";
 import {
   aggregatePopulation,
   assertUnique,
   assertWgs84Point,
   compactProperties,
 } from "./data-utils.mjs";
+import { buildPopulationAreaGeoJson } from "./population-boundaries.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUTPUT = path.join(ROOT, "public", "data");
@@ -23,6 +25,8 @@ const SOURCES = {
     "https://www.city.shibata.lg.jp/_res/projects/default_project/_page_/001/024/525/evacuation_area_list_r0608.csv",
   population:
     "https://www.city.shibata.lg.jp/_res/projects/default_project/_page_/001/024/525/r7.6.30__tyoutyoumoku5saikaikyuu.csv",
+  populationBoundaries:
+    "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=15206&coordSys=1&format=shape&downloadType=5&datum=2011",
 };
 
 async function download(url) {
@@ -101,8 +105,23 @@ function fromCityCsv(rows, category, isEvacuation) {
   });
 }
 
+async function readShapefile(zipBuffer) {
+  const boundaryZip = new AdmZip(zipBuffer);
+  const shape = boundaryZip.getEntry("r2ka15206.shp")?.getData();
+  const database = boundaryZip.getEntry("r2ka15206.dbf")?.getData();
+  if (!shape || !database) throw new Error("e-Stat境界ZIPにShapefileまたはDBFがありません");
+  const source = await shapefile.open(shape, database, { encoding: "shift_jis" });
+  const features = [];
+  while (true) {
+    const result = await source.read();
+    if (result.done) break;
+    features.push(result.value);
+  }
+  return features;
+}
+
 await fs.mkdir(OUTPUT, { recursive: true });
-const [relatedBuffer, shelterBuffer, evacuationBuffer, populationBuffer] = await Promise.all(
+const [relatedBuffer, shelterBuffer, evacuationBuffer, populationBuffer, populationBoundaryBuffer] = await Promise.all(
   Object.values(SOURCES).map(download),
 );
 
@@ -166,20 +185,29 @@ validateHeaders(
   "人口CSV",
 );
 const population = aggregatePopulation(populationRows);
+const populationBoundaryFeatures = await readShapefile(populationBoundaryBuffer);
+const { geoJson: populationAreaGeoJson, stats: boundaryJoin } = buildPopulationAreaGeoJson(
+  populationBoundaryFeatures,
+  population,
+);
 
 await fs.writeFile(
   path.join(OUTPUT, "facilities.json"),
-  `${JSON.stringify({ updated: "2026-11-30", sources: SOURCES, facilities }, null, 2)}\n`,
+  `${JSON.stringify({ updated: "2026-12-01", sources: SOURCES, facilities }, null, 2)}\n`,
 );
 await fs.writeFile(
   path.join(OUTPUT, "population.json"),
-  `${JSON.stringify({ ...population, source: SOURCES.population }, null, 2)}\n`,
+  `${JSON.stringify({ ...population, boundaryJoin, source: SOURCES.population }, null, 2)}\n`,
+);
+await fs.writeFile(
+  path.join(OUTPUT, "population-areas.geojson"),
+  `${JSON.stringify(populationAreaGeoJson)}\n`,
 );
 await fs.writeFile(
   path.join(OUTPUT, "manifest.json"),
   `${JSON.stringify(
     {
-      generated: "2026-11-30",
+      generated: "2026-12-01",
       coordinateReferenceSystem: "WGS84 (EPSG:4326)",
       facilityCount: facilities.length,
       facilityCounts: Object.fromEntries(
@@ -190,9 +218,20 @@ await fs.writeFile(
       ),
       populationAreaCount: population.areas.length,
       suppressedAreaCount: population.suppressedAreaCount,
+      populationBoundaryJoin: boundaryJoin,
       sourceDuplicateIds,
       facilityDuplicatePositions,
-      validation: ["必須列", "緯度経度", "WGS84範囲", "欠損名称", "ID重複", "座標重複"],
+      validation: [
+        "必須列",
+        "緯度経度",
+        "WGS84範囲",
+        "欠損名称",
+        "ID重複",
+        "座標重複",
+        "e-Stat境界ジオメトリ",
+        "JGD2011からWGS84座標変換",
+        "人口地域名結合率",
+      ],
     },
     null,
     2,

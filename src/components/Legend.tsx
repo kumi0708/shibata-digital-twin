@@ -8,3 +8,14 @@ export function Legend() {
     </div>
   );
 }
+
+export function PopulationLegend() {
+  return (
+    <div className="legend population-legend" aria-label="人口密度の凡例">
+      <div><strong>人口密度</strong><span>2025.06.30</span></div>
+      <div className="population-legend-scale" aria-hidden="true" />
+      <div className="legend-labels"><span>500人/km²未満</span><span>4,000人/km²以上</span></div>
+      <small>2020年国勢調査境界と地域名結合</small>
+    </div>
+  );
+}

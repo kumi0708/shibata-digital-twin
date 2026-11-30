@@ -4,9 +4,12 @@ import {
   Cesium3DTileStyle,
   Cesium3DTileset,
   Color,
+  ColorMaterialProperty,
+  ConstantProperty,
   Credit,
   EllipsoidTerrainProvider,
   Entity,
+  GeoJsonDataSource,
   ImageryLayer,
   JulianDate,
   PostProcessStageLibrary,
@@ -45,6 +48,7 @@ interface Props {
   buildingStyle: BuildingStyleMode;
   basemap: BasemapMode;
   floodVisibility: Record<string, boolean>;
+  populationVisible: boolean;
   retryToken: number;
   onLoadState: (state: MapLoadState) => void;
   onSelect: (detail: SelectionDetail) => void;
@@ -56,6 +60,15 @@ function displayValue(value: unknown): unknown {
   return value;
 }
 
+function populationDensityColor(density: number | null) {
+  if (density === null) return Color.fromCssColorString("#667572").withAlpha(0.18);
+  if (density < 500) return Color.fromCssColorString("#e8f7d4").withAlpha(0.42);
+  if (density < 1_000) return Color.fromCssColorString("#a7e6bc").withAlpha(0.46);
+  if (density < 2_000) return Color.fromCssColorString("#5fd0ae").withAlpha(0.5);
+  if (density < 4_000) return Color.fromCssColorString("#2d9f9b").withAlpha(0.54);
+  return Color.fromCssColorString("#31578e").withAlpha(0.58);
+}
+
 export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
   {
     facilities,
@@ -64,6 +77,7 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
     buildingStyle,
     basemap,
     floodVisibility,
+    populationVisible,
     retryToken,
     onLoadState,
     onSelect,
@@ -75,6 +89,7 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
   const basemapRef = useRef<{ pale: ImageryLayer; photo: ImageryLayer } | null>(null);
   const buildingRef = useRef(new Map<Exclude<BuildingLod, "off">, Cesium3DTileset>());
   const floodRef = useRef(new Map<string, Cesium3DTileset>());
+  const populationRef = useRef<GeoJsonDataSource | null>(null);
   const entityRef = useRef(new Map<string, Entity>());
   const selectedFeatureRef = useRef<Cesium3DTileFeature | null>(null);
   const selectedColorRef = useRef<Color | null>(null);
@@ -188,8 +203,9 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
       }
       const entity = picked.id instanceof Entity ? picked.id : undefined;
       if (entity) {
-        const values = entity.properties?.getValue(JulianDate.now()) as { facilityId?: string } | undefined;
-        const facility = values?.facilityId ? facilityByIdRef.current.get(values.facilityId) : undefined;
+        const values = entity.properties?.getValue(JulianDate.now()) as Record<string, unknown> | undefined;
+        const facilityId = typeof values?.facilityId === "string" ? values.facilityId : undefined;
+        const facility = facilityId ? facilityByIdRef.current.get(facilityId) : undefined;
         if (facility) {
           callbacksRef.current.onSelect({
             kind: "facility",
@@ -197,6 +213,30 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
             subtitle: CATEGORY_META[facility.category].label,
             properties: facility.properties,
             source: facility.source,
+          });
+          return;
+        }
+        if (typeof values?.boundaryName === "string") {
+          const matched = values.matched === true;
+          const population = typeof values.currentPopulation === "number" ? values.currentPopulation : null;
+          const households = typeof values.currentHouseholds === "number" ? values.currentHouseholds : null;
+          const density = typeof values.populationDensity === "number" ? values.populationDensity : null;
+          callbacksRef.current.onSelect({
+            kind: "population",
+            title: String(values.populationName || values.boundaryName),
+            subtitle: matched ? "地域別人口密度" : "2025年人口CSVと未結合の境界",
+            properties: {
+              "人口（2025）": population === null ? "未結合" : `${population.toLocaleString("ja-JP")} 人`,
+              "世帯数（2025）": households === null ? "未結合" : `${households.toLocaleString("ja-JP")} 世帯`,
+              "人口密度": density === null ? "算出対象外" : `${density.toLocaleString("ja-JP")} 人/km²`,
+              "人口集計時点": values.populationAsOf,
+              "境界名称（e-Stat）": values.boundaryName,
+              "境界年": "2020年国勢調査",
+              "境界面積": `${values.areaSquareKilometres} km²`,
+              "2020年国勢調査人口": `${Number(values.censusPopulation2020).toLocaleString("ja-JP")} 人`,
+              "結合方法": values.matchMethod ?? "未結合",
+            },
+            source: "新発田市 住民基本台帳人口（2025年6月30日） / e-Stat 2020年国勢調査 町丁・字等境界",
           });
           return;
         }
@@ -248,6 +288,7 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
       entityRef.current.clear();
       buildingRef.current.clear();
       floodRef.current.clear();
+      populationRef.current = null;
       selectedFeatureRef.current = null;
       selectedColorRef.current = null;
       if (!viewer.isDestroyed()) viewer.destroy();
@@ -264,6 +305,57 @@ export const MapViewer = forwardRef<MapViewerHandle, Props>(function MapViewer(
     layers.photo.show = basemap === "photo";
     viewer.scene.requestRender();
   }, [basemap]);
+
+  useEffect(() => {
+    const viewer = viewerRef.current;
+    if (!viewer || viewer.isDestroyed()) return;
+    const cached = populationRef.current;
+    if (cached) {
+      cached.show = populationVisible;
+      callbacksRef.current.onLoadState({
+        state: "ready",
+        message: populationVisible ? "地域別人口密度 表示中" : "地域別人口密度は非表示です",
+      });
+      viewer.scene.requestRender();
+      return;
+    }
+    if (!populationVisible) {
+      callbacksRef.current.onLoadState({ state: "ready", message: "地域別人口密度は非表示です" });
+      return;
+    }
+
+    let cancelled = false;
+    callbacksRef.current.onLoadState({ state: "loading", message: "地域別人口密度を読み込み中…" });
+    void GeoJsonDataSource.load(`${import.meta.env.BASE_URL}data/population-areas.geojson`, {
+      clampToGround: true,
+    })
+      .then((dataSource) => {
+        if (cancelled || viewer.isDestroyed()) return;
+        for (const entity of dataSource.entities.values) {
+          const values = entity.properties?.getValue(JulianDate.now()) as Record<string, unknown> | undefined;
+          const density = typeof values?.populationDensity === "number" ? values.populationDensity : null;
+          if (entity.polygon) {
+            entity.polygon.material = new ColorMaterialProperty(populationDensityColor(density));
+            entity.polygon.outline = new ConstantProperty(false);
+          }
+        }
+        populationRef.current = dataSource;
+        void viewer.dataSources.add(dataSource);
+        dataSource.show = true;
+        callbacksRef.current.onLoadState({ state: "ready", message: "地域別人口密度 表示中" });
+        viewer.scene.requestRender();
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        callbacksRef.current.onLoadState({
+          state: "error",
+          message: `人口境界データを読み込めませんでした: ${error instanceof Error ? error.message : String(error)}`,
+        });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [populationVisible, retryToken]);
 
   useEffect(() => {
     const viewer = viewerRef.current;

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "coordinateReferenceSystem": "WGS84 (EPSG:4326)",
   "facilityCount": 298,
   "facilityCounts": {
@@ -11,6 +11,72 @@
   },
   "populationAreaCount": 280,
   "suppressedAreaCount": 8,
+  "populationBoundaryJoin": {
+    "boundaryYear": 2020,
+    "boundaryFeatureCount": 288,
+    "matchedBoundaryFeatureCount": 281,
+    "populationAreaCount": 280,
+    "matchedPopulationAreaCount": 270,
+    "unmatchedPopulationAreaCount": 10,
+    "matchedPopulation": 90547,
+    "populationCoverageRate": 0.9954,
+    "areaJoinRate": 0.9643,
+    "unmatchedAreas": [
+      {
+        "code": "183",
+        "name": "東塚ノ目",
+        "population": 0
+      },
+      {
+        "code": "184",
+        "name": "中田",
+        "population": 0
+      },
+      {
+        "code": "910",
+        "name": "飯島甲",
+        "population": 175
+      },
+      {
+        "code": "911",
+        "name": "飯島乙",
+        "population": 55
+      },
+      {
+        "code": "1017",
+        "name": "大沢",
+        "population": 0
+      },
+      {
+        "code": "2019",
+        "name": "南成田",
+        "population": 51
+      },
+      {
+        "code": "2021",
+        "name": "大中島",
+        "population": 61
+      },
+      {
+        "code": "2022",
+        "name": "高島",
+        "population": 57
+      },
+      {
+        "code": "2026",
+        "name": "真野代",
+        "population": 0
+      },
+      {
+        "code": "3014",
+        "name": "野中",
+        "population": 19
+      }
+    ],
+    "matchMethod": "正規化地域名（全角数字・漢数字・明確な旧字体の表記揺れを吸収）",
+    "sourceCoordinateReferenceSystem": "JGD2011 緯度経度 (EPSG:6668)",
+    "outputCoordinateReferenceSystem": "WGS84 緯度経度 (EPSG:4326)"
+  },
   "sourceDuplicateIds": {
     "shelter": [
       {
@@ -53,6 +119,9 @@
     "WGS84範囲",
     "欠損名称",
     "ID重複",
-    "座標重複"
+    "座標重複",
+    "e-Stat境界ジオメトリ",
+    "JGD2011からWGS84座標変換",
+    "人口地域名結合率"
   ]
 }

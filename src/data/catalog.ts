@@ -58,4 +58,5 @@ export const SOURCES = {
   shibataOpenData: "https://www.city.shibata.lg.jp/machidukuri/opendata/1024525.html",
   gsiTiles: "https://maps.gsi.go.jp/development/ichiran.html",
   officialDisaster: "https://www.city.shibata.lg.jp/1008718/index.html",
+  estatBoundary: "https://www.e-stat.go.jp/gis/statmap-search?page=1&type=2&aggregateUnitForBoundary=A&toukeiCode=00200521&toukeiYear=2020&serveyId=A002005212020&prefCode=15&coordsys=1&format=shape&datum=2011",
 } as const;

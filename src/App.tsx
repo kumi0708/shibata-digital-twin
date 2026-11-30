@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DetailPanel } from "./components/DetailPanel";
 import { LayerPanel } from "./components/LayerPanel";
-import { Legend } from "./components/Legend";
+import { Legend, PopulationLegend } from "./components/Legend";
 import { SearchBar } from "./components/SearchBar";
 import { CITY_HALL, FLOOD_LAYERS, SOURCES } from "./data/catalog";
 import { loadFacilities, loadPopulation } from "./data/loaders";
@@ -44,6 +44,7 @@ export default function App() {
   const mapRef = useRef<MapViewerHandle>(null);
   const [facilities, setFacilities] = useState<Facility[]>([]);
   const [population, setPopulation] = useState<PopulationData | null>(null);
+  const [populationVisible, setPopulationVisible] = useState(false);
   const [dataError, setDataError] = useState("");
   const [buildingLod, setBuildingLod] = useState<BuildingLod>("lod1");
   const [buildingStyle, setBuildingStyle] = useState<BuildingStyleMode>("height");
@@ -102,6 +103,7 @@ export default function App() {
         buildingStyle={buildingStyle}
         basemap={basemap}
         floodVisibility={floodVisibility}
+        populationVisible={populationVisible}
         retryToken={retryToken}
         onLoadState={setLoadState}
         onSelect={(selected) => { setDetail(selected); setRightOpen(true); }}
@@ -137,6 +139,8 @@ export default function App() {
           floods={floodVisibility}
           onFlood={(id, visible) => setFloodVisibility((current) => ({ ...current, [id]: visible }))}
           population={population}
+          populationVisible={populationVisible}
+          onPopulationVisible={setPopulationVisible}
         />
       </div>
 
@@ -156,6 +160,7 @@ export default function App() {
       )}
 
       {floodActive && <Legend />}
+      {populationVisible && <PopulationLegend />}
 
       <footer className="attribution-bar">
         <div>
@@ -167,6 +172,7 @@ export default function App() {
           <a href={SOURCES.gsiTiles} target="_blank" rel="noreferrer">地理院タイル</a>
           <a href={SOURCES.plateauDocs} target="_blank" rel="noreferrer">Project PLATEAU 2025</a>
           <a href={SOURCES.shibataOpenData} target="_blank" rel="noreferrer">新発田市オープンデータ</a>
+          <a href={SOURCES.estatBoundary} target="_blank" rel="noreferrer">e-Stat境界</a>
           <a href={SOURCES.officialDisaster} target="_blank" rel="noreferrer">公式防災情報 ↗</a>
         </nav>
       </footer>

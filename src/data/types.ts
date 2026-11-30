@@ -32,6 +32,21 @@ export interface PopulationData {
   ageGroups: Array<{ label: string; count: number }>;
   areas: PopulationArea[];
   suppressedAreaCount: number;
+  boundaryJoin: {
+    boundaryYear: number;
+    boundaryFeatureCount: number;
+    matchedBoundaryFeatureCount: number;
+    populationAreaCount: number;
+    matchedPopulationAreaCount: number;
+    unmatchedPopulationAreaCount: number;
+    matchedPopulation: number;
+    populationCoverageRate: number;
+    areaJoinRate: number;
+    unmatchedAreas: Array<{ code: string; name: string; population: number }>;
+    matchMethod: string;
+    sourceCoordinateReferenceSystem: string;
+    outputCoordinateReferenceSystem: string;
+  };
   source: string;
 }
 
@@ -44,7 +59,7 @@ export interface LayerVisibility {
 }
 
 export interface SelectionDetail {
-  kind: "building" | "facility" | "flood";
+  kind: "building" | "facility" | "flood" | "population";
   title: string;
   subtitle: string;
   properties: Record<string, unknown>;

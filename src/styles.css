@@ -89,6 +89,7 @@ a { color: inherit; }
 .toggle-list.compact label { min-height: 29px; }
 .layer-dot { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 7px currentColor; }
 .flood-swatch { width: 8px; height: 8px; background: #50bfe6; transform: rotate(45deg); }
+.density-swatch { width: 9px; height: 9px; background: linear-gradient(135deg, #e8f7d4, #2d9f9b 60%, #31578e); border: 1px solid rgba(255, 255, 255, .28); }
 .toggle-list input { position: absolute; opacity: 0; pointer-events: none; }
 .switch { width: 27px; height: 14px; border-radius: 20px; background: #29413f; transition: .2s; }
 .switch::after { content: ""; display: block; width: 10px; height: 10px; margin: 2px; border-radius: 50%; background: #78918e; transition: .2s; }
@@ -106,10 +107,20 @@ a { color: inherit; }
 .age-bars div { flex: 1; height: 100%; display: flex; flex-direction: column-reverse; align-items: center; gap: 3px; }
 .age-bars i { display: block; width: 100%; max-width: 8px; background: linear-gradient(180deg, var(--accent), #25836f); }
 .age-bars span { color: #65807d; font: 400 5px "IBM Plex Mono", monospace; writing-mode: vertical-rl; height: 14px; overflow: hidden; }
+.population-toggle { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(154, 214, 202, .1); }
+.join-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 6px; }
+.join-metrics span { display: flex; flex-direction: column; padding: 6px; color: #708c89; background: rgba(255, 255, 255, .025); font-size: 7px; }
+.join-metrics strong { color: #bce7dc; font: 600 11px "IBM Plex Mono", monospace; }
+.area-ranking { display: flex; flex-direction: column; gap: 4px; margin: 10px 0 0; padding: 0; list-style: none; }
+.area-ranking li { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 5px; color: #9bb2af; font-size: 9px; }
+.area-ranking b { display: grid; place-items: center; width: 14px; height: 14px; color: #061310; background: #7fcbb8; font: 600 7px "IBM Plex Mono", monospace; }
+.area-ranking strong { color: #d5e6e3; font: 500 9px "IBM Plex Mono", monospace; }
+.population-note { margin-top: 10px; }
 
 .kind-badge { padding: 4px 6px; border: 1px solid var(--panel-line); color: var(--muted); font: 600 8px "IBM Plex Mono", monospace; }
 .kind-badge.building { color: var(--accent); border-color: rgba(95, 224, 192, .35); }
 .kind-badge.flood { color: #72d7f5; border-color: rgba(114, 215, 245, .4); }
+.kind-badge.population { color: #81ddbd; border-color: rgba(129, 221, 189, .4); }
 .detail-title { padding: 16px 0 18px; border-top: 1px solid var(--panel-line); }
 .detail-title h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.45; overflow-wrap: anywhere; }
 .detail-title p { margin: 0; color: var(--accent); font-size: 10px; }
@@ -135,6 +146,8 @@ a { color: inherit; }
 .legend strong { font-size: 10px; }
 .legend span, .legend small { color: var(--muted); font-size: 8px; }
 .legend-scale { height: 7px; margin-top: 8px; background: linear-gradient(90deg, #f8f181, #f4b348, #e95b55, #843f9f, #29316f); }
+.population-legend { bottom: 128px; }
+.population-legend-scale { height: 7px; margin-top: 8px; background: linear-gradient(90deg, #e8f7d4, #a7e6bc, #5fd0ae, #2d9f9b, #31578e); }
 .legend-labels { display: flex; justify-content: space-between; }
 .legend small { display: block; margin-top: 5px; }
 
@@ -173,6 +186,7 @@ a { color: inherit; }
   .cesium-map .cesium-viewer-bottom { right: 0; bottom: 43px; }
   .load-toast { bottom: 53px; }
   .legend { left: 10px; bottom: 55px; width: 210px; }
+  .population-legend { bottom: 132px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

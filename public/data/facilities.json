@@ -1,10 +1,11 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "sources": {
     "related": "https://assets.cms.plateau.reearth.io/assets/b5/aafd8b-76be-4f9b-991f-36ddb2d59d02/15206_shibata-shi_2025_related.zip",
     "shelters": "https://www.city.shibata.lg.jp/_res/projects/default_project/_page_/001/024/525/shelter_list_r060801.csv",
     "evacuation": "https://www.city.shibata.lg.jp/_res/projects/default_project/_page_/001/024/525/evacuation_area_list_r0608.csv",
-    "population": "https://www.city.shibata.lg.jp/_res/projects/default_project/_page_/001/024/525/r7.6.30__tyoutyoumoku5saikaikyuu.csv"
+    "population": "https://www.city.shibata.lg.jp/_res/projects/default_project/_page_/001/024/525/r7.6.30__tyoutyoumoku5saikaikyuu.csv",
+    "populationBoundaries": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=15206&coordSys=1&format=shape&downloadType=5&datum=2011"
   },
   "facilities": [
     {

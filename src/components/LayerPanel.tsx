@@ -21,6 +21,8 @@ interface Props {
   floods: Record<string, boolean>;
   onFlood: (id: string, visible: boolean) => void;
   population: PopulationData | null;
+  populationVisible: boolean;
+  onPopulationVisible: (visible: boolean) => void;
 }
 
 const categories = Object.keys(CATEGORY_META) as FacilityCategory[];
@@ -37,8 +39,14 @@ export function LayerPanel({
   floods,
   onFlood,
   population,
+  populationVisible,
+  onPopulationVisible,
 }: Props) {
   const maxAge = Math.max(...(population?.ageGroups.map((group) => group.count) ?? [1]));
+  const largestAreas = [...(population?.areas ?? [])]
+    .filter((area) => area.population > 0)
+    .sort((left, right) => right.population - left.population)
+    .slice(0, 3);
   return (
     <aside className="panel layer-panel" aria-label="レイヤー設定">
       <div className="panel-heading">
@@ -127,6 +135,22 @@ export function LayerPanel({
             <div><strong>{population.totalPopulation.toLocaleString("ja-JP")}</strong><span>人口</span></div>
             <div><strong>{population.households.toLocaleString("ja-JP")}</strong><span>世帯</span></div>
           </div>
+          <div className="toggle-list population-toggle">
+            <label>
+              <span className="density-swatch" />
+              <span>地域別人口密度</span>
+              <input
+                type="checkbox"
+                checked={populationVisible}
+                onChange={(event) => onPopulationVisible(event.target.checked)}
+              />
+              <span className="switch" aria-hidden="true" />
+            </label>
+          </div>
+          <div className="join-metrics" aria-label="人口データと境界の結合率">
+            <span><strong>{(population.boundaryJoin.populationCoverageRate * 100).toFixed(1)}%</strong>人口カバー</span>
+            <span><strong>{(population.boundaryJoin.areaJoinRate * 100).toFixed(1)}%</strong>地域結合</span>
+          </div>
           <div className="age-bars" aria-label="5歳階級別人口グラフ">
             {population.ageGroups.map((group) => (
               <div key={group.label} title={`${group.label}: ${group.count.toLocaleString("ja-JP")}人`}>
@@ -135,7 +159,14 @@ export function LayerPanel({
               </div>
             ))}
           </div>
-          <p className="microcopy">境界結合は未実施のため、架空のヒートマップは表示しません。</p>
+          <ol className="area-ranking" aria-label="人口の多い地域">
+            {largestAreas.map((area, index) => (
+              <li key={area.code}><b>{index + 1}</b><span>{area.name}</span><strong>{area.population.toLocaleString("ja-JP")}人</strong></li>
+            ))}
+          </ol>
+          <p className="warning-copy population-note">
+            2025年住民基本台帳を2020年国勢調査境界に地域名で結合。未結合 {population.boundaryJoin.unmatchedPopulationAreaCount}地域は塗り分けに含みません。
+          </p>
         </section>
       )}
     </aside>

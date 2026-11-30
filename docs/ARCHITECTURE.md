@@ -14,6 +14,7 @@ Browser
     ├── EllipsoidTerrainProvider
     ├── PLATEAU 建築物 LOD1/LOD2
     ├── PLATEAU 洪水 3D Tiles
+    ├── e-Stat町丁・字等境界（GeoJSON）
     └── Entity（施設ポイント）
 ```
 
@@ -40,7 +41,10 @@ Browser
 4. 元ID重複を記録し、内部IDを衝突しない形式へ変換
 5. 同名同座標の駅レコードを統合
 6. 秘匿人口行を二重加算せず集計
-7. `public/data/*.json` とmanifestを出力
+7. e-Stat ShapefileをShift_JISで読み、JGD2011からWGS84へ変換
+8. 全角数字・漢数字・明確な新旧字体を正規化し、人口地域名と境界名を結合
+9. 人口カバー率・地域結合率・未結合一覧をmanifestに記録
+10. `public/data/*.json` / `population-areas.geojson` とmanifestを出力
 
 データ変換の純粋関数はVitestで検証する。
 
