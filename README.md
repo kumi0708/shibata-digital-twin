@@ -1,5 +1,7 @@
 # Shibata Digital Twin
 
+[日本語](README.md) | [English](README.en.md)
+
 新潟県新発田市の実データを表示する、行政・教育・防災向け3D地理情報Webアプリです。Vite + React + TypeScript + CesiumJSで構築し、バックエンド、データベース、APIキー、Cesium ionトークンは使用しません。
 
 **公開アプリ:** [Shibata Digital Twinをブラウザで開く](https://kumi0708.github.io/shibata-digital-twin/)
